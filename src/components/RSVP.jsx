@@ -1,27 +1,64 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './RSVP.css'
 
-export default function RSVP({ couple, deadline }) {
+export default function RSVP({ couple, deadline, rsvpEndpoint }) {
   const [name, setName] = useState('')
   const [attending, setAttending] = useState('')
   const [guests, setGuests] = useState('1')
-  const [message, setMessage] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [validationMessage, setValidationMessage] = useState('')
+  const [requestError, setRequestError] = useState('')
+  const [status, setStatus] = useState('idle')
+  const requestInFlight = useRef(false)
+  const isSending = status === 'sending'
+  const isSubmitted = status === 'success'
+
+  async function sendRsvp() {
+    if (requestInFlight.current) return
+    requestInFlight.current = true
+    setStatus('sending')
+    setRequestError('')
+
+    try {
+      if (rsvpEndpoint) {
+        const response = await fetch(rsvpEndpoint, {
+          method: 'POST',
+          // Keep the JSON body a CORS-simple request for Google Apps Script.
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({
+            name: name.trim(),
+            attending,
+            guests: attending === 'no' ? 0 : Number(guests),
+            timestamp: new Date().toISOString(),
+          }),
+        })
+        if (!response.ok) {
+          throw new Error(`RSVP endpoint returned ${response.status}.`)
+        }
+      }
+
+      setStatus('success')
+    } catch {
+      setRequestError('We couldn’t send your reply. Please check your connection and try again.')
+      setStatus('error')
+    } finally {
+      requestInFlight.current = false
+    }
+  }
 
   function submitRsvp(event) {
-    event.preventDefault()
-    setMessage('')
+    event?.preventDefault()
+    setValidationMessage('')
 
     if (!name.trim()) {
-      setMessage('Please add your name so we know who is replying.')
+      setValidationMessage('Please add your name so we know who is replying.')
       return
     }
     if (!attending) {
-      setMessage('Please let us know if you can join us.')
+      setValidationMessage('Please let us know if you can join us.')
       return
     }
 
-    setSubmitted(true)
+    void sendRsvp()
   }
 
   return (
@@ -29,7 +66,7 @@ export default function RSVP({ couple, deadline }) {
       <p className="eyebrow">Kindly reply</p>
       <h2 className="section-title">Will you join us?</h2>
       <p className="rsvp-intro">Please reply by {deadline}.</p>
-      {submitted ? (
+      {isSubmitted ? (
         <div className="rsvp-thanks" role="status">
           <span>✦</span>
           <h3>Thank you, {name.trim()}.</h3>
@@ -45,9 +82,10 @@ export default function RSVP({ couple, deadline }) {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Name"
+            disabled={isSending}
           />
 
-          <fieldset>
+          <fieldset disabled={isSending}>
             <legend>Will you be attending?</legend>
             <div className="rsvp-options">
               <label>
@@ -67,7 +105,7 @@ export default function RSVP({ couple, deadline }) {
             name="guests"
             value={attending === 'no' ? '0' : guests}
             onChange={(event) => setGuests(event.target.value)}
-            disabled={attending === 'no'}
+            disabled={isSending || attending === 'no'}
           >
             <option value="0">0</option>
             <option value="1">1 guest</option>
@@ -77,8 +115,18 @@ export default function RSVP({ couple, deadline }) {
             <option value="5">5 guests</option>
           </select>
 
-          {message && <p className="rsvp-error" role="alert">{message}</p>}
-          <button className="rsvp-submit" type="submit">Send your reply</button>
+          {validationMessage && <p className="rsvp-error" role="alert">{validationMessage}</p>}
+          {requestError && (
+            <div className="rsvp-error-block" role="alert">
+              <p className="rsvp-error">{requestError}</p>
+              <button className="rsvp-retry" type="button" onClick={submitRsvp}>
+                Try again
+              </button>
+            </div>
+          )}
+          <button className="rsvp-submit" type="submit" disabled={isSending} aria-busy={isSending}>
+            {isSending ? 'Sending…' : 'Send your reply'}
+          </button>
         </form>
       )}
     </section>

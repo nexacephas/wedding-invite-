@@ -3,7 +3,7 @@ import './Venues.css'
 export default function Venues({ venues }) {
   return (
     <section className="section-shell venues-section">
-      <p className="eyebrow">Save you a seat</p>
+      <p className="eyebrow">We saved you a seat</p>
       <h2 className="section-title">The celebration</h2>
       <div className="venue-cards">
         {venues.map((venue) => (

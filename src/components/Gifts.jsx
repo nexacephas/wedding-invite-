@@ -17,10 +17,14 @@ function copyWithFallback(value) {
   if (!copied) throw new Error('Clipboard copy was not available.')
 }
 
-export default function Gifts({ gifts }) {
+export default function Gifts({ gifts, giftRegistryUrl }) {
   const [isOpen, setIsOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState('')
+  const registryUrl = giftRegistryUrl?.trim()
+  const extraLinks = gifts.links?.filter(
+    (link) => link.label.trim().toLowerCase() !== 'gift registry',
+  ) ?? []
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -63,9 +67,14 @@ export default function Gifts({ gifts }) {
       <button className="gifts-open-button" type="button" onClick={() => setIsOpen(true)}>
         Send a gift
       </button>
-      {gifts.links?.length > 0 && (
+      {(registryUrl || extraLinks.length > 0) && (
         <div className="gift-links">
-          {gifts.links.map((link) => (
+          {registryUrl && (
+            <a href={registryUrl} target="_blank" rel="noreferrer">
+              Gift registry
+            </a>
+          )}
+          {extraLinks.map((link) => (
             <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
               {link.label}
             </a>

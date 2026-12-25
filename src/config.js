@@ -1,3 +1,9 @@
+import coupleBlue from './assets/1.jpg'
+import ringExchange from './assets/2.jpg'
+import coupleTraditional from './assets/3.jpg'
+import bridePortrait from './assets/4.jpg'
+import coupleKiss from './assets/5.jpg'
+
 export const wedding = {
   weddingDate: '2027-03-20',
   timezoneOffset: '+01:00',
@@ -27,14 +33,13 @@ export const wedding = {
     { order: 3, group: 'Friends and guests', note: 'On the terrace' },
   ],
   showGifts: true,
+  giftRegistryUrl: '',
   gifts: {
     message: 'Your presence is the greatest gift. If you would like to honour us with a gift, you can find the details below.',
     bankName: 'Sample Bank',
     accountName: 'Amara and Tobi',
     accountNumber: '0123456789',
-    links: [
-      { label: 'Gift registry', url: 'https://example.com/amara-and-tobi-registry' },
-    ],
+    links: [],
   },
   couple: {
     names: ['Amara', 'Tobi'],
@@ -54,6 +59,7 @@ export const wedding = {
   rsvp: {
     deadline: '20 February 2027',
   },
+  rsvpEndpoint: '',
   venues: [
     {
       type: 'The ceremony',
@@ -71,18 +77,8 @@ export const wedding = {
     },
   ],
   images: {
-    hero: [
-      'https://picsum.photos/seed/amara-tobi-portrait-01/900/1300',
-      'https://picsum.photos/seed/amara-tobi-portrait-02/900/1300',
-      'https://picsum.photos/seed/amara-tobi-portrait-03/900/1300',
-    ],
-    gallery: [
-      'https://picsum.photos/seed/amara-tobi-moment-01/720/960',
-      'https://picsum.photos/seed/amara-tobi-moment-02/720/960',
-      'https://picsum.photos/seed/amara-tobi-moment-03/720/960',
-      'https://picsum.photos/seed/amara-tobi-moment-04/720/960',
-      'https://picsum.photos/seed/amara-tobi-moment-05/720/960',
-    ],
+    hero: [coupleBlue, coupleTraditional, coupleKiss],
+    gallery: [coupleBlue, ringExchange, coupleTraditional, bridePortrait, coupleKiss],
   },
   musicPath: '/song.mp3',
 }

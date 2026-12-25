@@ -5,6 +5,8 @@ export default function Hero({ couple, images, city }) {
   const [activeImage, setActiveImage] = useState(0)
 
   useEffect(() => {
+    if (images.length < 2) return undefined
+
     const timer = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % images.length)
     }, 5000)

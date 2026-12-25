@@ -75,6 +75,25 @@
   font-size: 0.95rem;
 }
 
+.rsvp-error-block {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.rsvp-error-block .rsvp-error {
+  margin: 0;
+}
+
+.rsvp-retry {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  background: transparent;
+  cursor: pointer;
+}
+
 .rsvp-submit {
   min-height: 48px;
   margin-top: 12px;
@@ -91,6 +110,11 @@
 .rsvp-submit:hover {
   color: var(--gold);
   background: transparent;
+}
+
+.rsvp-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .rsvp-thanks {

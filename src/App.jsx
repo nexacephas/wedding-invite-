@@ -79,8 +79,14 @@ export default function App() {
             <PhotoOrder config={wedding} eventState={eventState} now={now} />
           </>
         )}
-        {wedding.showGifts && <Gifts gifts={wedding.gifts} />}
-        <RSVP couple={wedding.couple} deadline={wedding.rsvp.deadline} />
+        {wedding.showGifts && (
+          <Gifts gifts={wedding.gifts} giftRegistryUrl={wedding.giftRegistryUrl} />
+        )}
+        <RSVP
+          couple={wedding.couple}
+          deadline={wedding.rsvp.deadline}
+          rsvpEndpoint={wedding.rsvpEndpoint}
+        />
         <footer className="page-footer">
           <span>With love,</span>
           <strong>{wedding.couple.names.join(' & ')}</strong>

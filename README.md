@@ -23,3 +23,25 @@ To check the date states locally, temporarily set `weddingDate` in `src/config.j
 - Set it to a past date for the expired thank-you message.
 
 The event time boundaries also have focused tests: `node --test src/utils/eventTime.test.js`.
+
+## Connecting RSVP to Google Sheets
+
+Set `rsvpEndpoint` in `src/config.js` to a deployed Google Apps Script web app URL. For
+example, a script can append each JSON reply to a sheet:
+
+```js
+function doPost(event) {
+  const reply = JSON.parse(event.postData.contents);
+  const sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('RSVPs');
+  sheet.appendRow([reply.timestamp, reply.name, reply.attending, reply.guests]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+Deploy the script as a web app, choose who can access it, then paste its deployment URL
+into `rsvpEndpoint`. The browser sends the JSON body as `text/plain` to avoid a CORS
+preflight, and Apps Script can parse it from `event.postData.contents`. The deployment
+must allow requests from the site origin; otherwise the browser will report a CORS error
+and the RSVP form will show its retry option.
