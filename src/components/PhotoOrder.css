@@ -1,0 +1,53 @@
+.photo-order-section {
+  padding-top: 72px;
+  padding-bottom: 78px;
+}
+
+.photo-order-list {
+  display: grid;
+  gap: 12px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.photo-order-card {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(60, 45, 33, 0.2);
+}
+
+.photo-order-card.is-current {
+  border-color: var(--gold);
+  background: rgba(217, 182, 114, 0.1);
+}
+
+.photo-order-number {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.photo-order-card h3 {
+  margin: 0;
+  color: var(--cream);
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+.photo-order-card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}

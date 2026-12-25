@@ -1,0 +1,52 @@
+.event-banner {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.preview-badge {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-locked-card {
+  margin-top: 34px;
+  padding: 28px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(20, 17, 15, 0.55);
+}
+
+.event-lock-icon {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.event-locked-card h3 {
+  margin: 12px 0 6px;
+  color: var(--cream);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.event-locked-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}

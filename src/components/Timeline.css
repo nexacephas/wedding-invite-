@@ -44,20 +44,99 @@
 
 .timeline-item time {
   color: var(--gold);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .timeline-item h3 {
   margin: 0;
   color: var(--cream);
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   font-weight: 500;
 }
 
 .timeline-item p {
   margin: 3px 0 0;
   color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.timeline-item.is-current h3 {
+  color: var(--gold);
+}
+
+.timeline-item.is-current .timeline-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(217, 182, 114, 0.13);
+}
+
+.event-label {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.event-thank-you {
+  margin: 12px 0 0;
+  color: var(--gold);
+  font-size: 1.12rem;
+  font-style: italic;
+}
+
+.dress-code-card {
+  margin-top: 28px;
+  padding: 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(20, 17, 15, 0.48);
+  text-align: left;
+}
+
+.dress-code-card h3 {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.dress-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dress-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+
+.dress-swatch {
+  width: 19px;
+  height: 19px;
+  border: 1px solid rgba(243, 233, 216, 0.45);
+  border-radius: 50%;
+}
+
+.dress-code-card > p {
+  margin: 14px 0 0;
+  color: var(--muted);
   font-size: 0.98rem;
+  text-align: center;
+}
+
+.dress-code-card > .event-mc {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--cream);
 }

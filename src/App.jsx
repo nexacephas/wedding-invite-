@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { wedding } from './config.js'
+import { getEventTimeState } from './utils/eventTime.js'
 import Envelope from './components/Envelope.jsx'
 import Hero from './components/Hero.jsx'
 import Invitation from './components/Invitation.jsx'
@@ -7,16 +8,26 @@ import Countdown from './components/Countdown.jsx'
 import Gallery from './components/Gallery.jsx'
 import Venues from './components/Venues.jsx'
 import Timeline from './components/Timeline.jsx'
+import PhotoOrder from './components/PhotoOrder.jsx'
+import Gifts from './components/Gifts.jsx'
 import RSVP from './components/RSVP.jsx'
 import MusicButton from './components/MusicButton.jsx'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [now, setNow] = useState(() => new Date())
   const audioRef = useRef(null)
+  const preview = new URLSearchParams(window.location.search).get('preview') === '1'
+  const eventState = getEventTimeState(wedding, now, preview)
 
   useEffect(() => {
     document.title = `${wedding.couple.names.join(' & ')} — Wedding Invitation`
+  }, [])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 15000)
+    return () => window.clearInterval(timer)
   }, [])
 
   function startExperience() {
@@ -58,7 +69,17 @@ export default function App() {
         <Countdown date={wedding.date} />
         <Gallery images={wedding.images.gallery} couple={wedding.couple} />
         <Venues venues={wedding.venues} />
-        <Timeline events={wedding.timeline} />
+        {eventState.status === 'expired' ? (
+          <section className="section-shell event-expired">
+            <p>Thank you for celebrating with us. We are so grateful you were part of our day.</p>
+          </section>
+        ) : (
+          <>
+            <Timeline config={wedding} eventState={eventState} now={now} />
+            <PhotoOrder config={wedding} eventState={eventState} now={now} />
+          </>
+        )}
+        {wedding.showGifts && <Gifts gifts={wedding.gifts} />}
         <RSVP couple={wedding.couple} deadline={wedding.rsvp.deadline} />
         <footer className="page-footer">
           <span>With love,</span>

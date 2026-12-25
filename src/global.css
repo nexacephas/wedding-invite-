@@ -112,6 +112,17 @@ input:focus-visible {
   font-weight: 400;
 }
 
+.event-expired {
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.event-expired p {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
 @media (min-width: 600px) {
   .invitation-page {
     border-right: 1px solid rgba(217, 182, 114, 0.08);

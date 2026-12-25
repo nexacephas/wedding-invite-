@@ -11,3 +11,15 @@ npm run dev
 
 Couple details and content are configured in `src/config.js`. Add the music file at
 `public/song.mp3`; playback is optional if the file is not present.
+
+The order of the day and photo order unlock at midnight on `weddingDate` using the
+configured `timezoneOffset`, then hide after `lockHoursAfter`. Add `?preview=1` to the
+site URL to preview both sections without waiting for the unlock date.
+
+To check the date states locally, temporarily set `weddingDate` in `src/config.js`:
+
+- Set it to a future date for the locked cards and countdown.
+- Set it to today's date (in the configured timezone) for the active sections.
+- Set it to a past date for the expired thank-you message.
+
+The event time boundaries also have focused tests: `node --test src/utils/eventTime.test.js`.
