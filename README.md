@@ -1,4 +1,4 @@
-# wedding-invite
+# wedding-invite-
 
 Mobile-first wedding invitation site built with React, Vite, and plain CSS.
 
