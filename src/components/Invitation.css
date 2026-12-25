@@ -1,0 +1,45 @@
+.invitation-section {
+  padding-top: 85px;
+  padding-bottom: 82px;
+}
+
+.invitation-copy {
+  max-width: 370px;
+  margin: 0 auto 29px;
+  color: #dfd3c1;
+  font-size: 1.18rem;
+  line-height: 1.55;
+}
+
+.family-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbbba5;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.family-lines p {
+  margin: 0;
+}
+
+.family-lines span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.invitation-date {
+  margin: 34px 0 5px;
+  color: var(--gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+.invitation-city {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}

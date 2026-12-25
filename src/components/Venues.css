@@ -1,0 +1,56 @@
+.venue-cards {
+  display: grid;
+  gap: 15px;
+  margin-top: 33px;
+  text-align: left;
+}
+
+.venue-card {
+  position: relative;
+  padding: 26px 22px 24px;
+  border: 1px solid rgba(217, 182, 114, 0.3);
+  background: linear-gradient(140deg, rgba(64, 46, 34, 0.55), rgba(30, 25, 21, 0.68));
+}
+
+.venue-time {
+  color: var(--gold);
+  font-size: 0.77rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.venue-card h3 {
+  margin: 11px 0 6px;
+  color: var(--cream);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.venue-name {
+  margin: 0 0 4px;
+  color: #ded0bc;
+  font-size: 1.05rem;
+}
+
+.venue-address {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.directions-link:hover {
+  color: var(--cream);
+}

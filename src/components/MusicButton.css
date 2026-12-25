@@ -1,0 +1,32 @@
+.music-button {
+  position: fixed;
+  z-index: 10;
+  right: max(17px, calc((100vw - 480px) / 2 + 17px));
+  bottom: 19px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid rgba(217, 182, 114, 0.65);
+  border-radius: 99px;
+  color: var(--cream);
+  background: rgba(25, 21, 18, 0.92);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  font-size: 0.83rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.music-icon {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.music-button.is-playing .music-icon {
+  animation: music-turn 2.4s linear infinite;
+}
+
+@keyframes music-turn {
+  to { transform: rotate(360deg); }
+}
